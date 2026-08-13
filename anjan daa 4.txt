@@ -1,0 +1,65 @@
+#include <iostream>
+#include <chrono>
+
+using namespace std;
+using namespace chrono;
+
+// Iterative factorial
+unsigned long long fact1(int n)
+{
+    unsigned long long ans = 1;
+
+    for(int i=1;i<=n;i++)
+        ans = ans * i;
+
+    return ans;
+}
+
+// Recursive factorial
+unsigned long long fact2(int n)
+{
+    if(n<=1)
+        return 1;
+
+    return n * fact2(n-1);
+}
+
+int main()
+{
+    int n;
+
+    cout<<"Enter number: ";
+    cin>>n;
+
+    auto start=high_resolution_clock::now();
+    unsigned long long a=fact1(n);
+    auto stop=high_resolution_clock::now();
+
+    cout<<"\nIterative Factorial = "<<a;
+    cout<<"\nTime = "
+        <<duration_cast<nanoseconds>(stop-start).count()
+        <<" ns\n";
+
+    start=high_resolution_clock::now();
+    unsigned long long b=fact2(n);
+    stop=high_resolution_clock::now();
+
+    cout<<"\nRecursive Factorial = "<<b;
+    cout<<"\nTime = "
+        <<duration_cast<nanoseconds>(stop-start).count()
+        <<" ns\n";
+
+    return 0;
+}
+
+Output
+
+enter 10:
+
+Enter number: 10
+
+Iterative Factorial = 3628800
+Time = 200 ns
+
+Recursive Factorial = 3628800
+Time = 100 ns

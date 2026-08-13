@@ -1,0 +1,95 @@
+#include <iostream>
+#include <vector>
+#include <chrono>
+
+using namespace std;
+using namespace chrono;
+
+int linearSearch(vector<int>& a, int key)
+{
+    for(int i=0;i<a.size();i++)
+    {
+        if(a[i]==key)
+            return i;
+    }
+    return -1;
+}
+
+int binarySearch(vector<int>& a, int key)
+{
+    int low=0, high=a.size()-1;
+
+    while(low<=high)
+    {
+        int mid=(low+high)/2;
+
+        if(a[mid]==key)
+            return mid;
+        else if(a[mid]<key)
+            low=mid+1;
+        else
+            high=mid-1;
+    }
+
+    return -1;
+}
+
+int main()
+{
+    int n=100000;
+    vector<int> a(n);
+
+    for(int i=0;i<n;i++)
+        a[i]=i+1;
+
+    int key;
+    cout<<"Enter element to search: ";
+    cin>>key;
+
+    auto start=high_resolution_clock::now();
+    int x=linearSearch(a,key);
+    auto stop=high_resolution_clock::now();
+
+    cout<<"\nLinear Search\n";
+
+    if(x!=-1)
+        cout<<"Element found at index "<<x<<endl;
+    else
+        cout<<"Element not found\n";
+
+    cout<<"Time: "
+        <<duration_cast<microseconds>(stop-start).count()
+        <<" microseconds\n";
+
+
+    start=high_resolution_clock::now();
+    x=binarySearch(a,key);
+    stop=high_resolution_clock::now();
+
+    cout<<"\nBinary Search\n";
+
+    if(x!=-1)
+        cout<<"Element found at index "<<x<<endl;
+    else
+        cout<<"Element not found\n";
+
+    cout<<"Time: "
+        <<duration_cast<microseconds>(stop-start).count()
+        <<" microseconds\n";
+
+    return 0;
+}
+
+Output
+
+you enter 75000:
+
+Enter element to search: 75000
+
+Linear Search
+Element found at index 74999
+Time: 120 microseconds
+
+Binary Search
+Element found at index 74999
+Time: 0 microseconds
