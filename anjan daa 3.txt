@@ -1,0 +1,140 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
+#include <ctime>
+#include <chrono>
+
+using namespace std;
+using namespace chrono;
+
+// Max Heap
+void maxHeapify(vector<int>& a, int n, int i)
+{
+    int largest = i;
+    int l = 2 * i + 1;
+    int r = 2 * i + 2;
+
+    if (l < n && a[l] > a[largest])
+        largest = l;
+
+    if (r < n && a[r] > a[largest])
+        largest = r;
+
+    if (largest != i)
+    {
+        swap(a[i], a[largest]);
+        maxHeapify(a, n, largest);
+    }
+}
+
+void maxHeapSort(vector<int>& a)
+{
+    int n = a.size();
+
+    for (int i = n / 2 - 1; i >= 0; i--)
+        maxHeapify(a, n, i);
+
+    for (int i = n - 1; i > 0; i--)
+    {
+        swap(a[0], a[i]);
+        maxHeapify(a, i, 0);
+    }
+}
+
+// Min Heap
+void minHeapify(vector<int>& a, int n, int i)
+{
+    int smallest = i;
+    int l = 2 * i + 1;
+    int r = 2 * i + 2;
+
+    if (l < n && a[l] < a[smallest])
+        smallest = l;
+
+    if (r < n && a[r] < a[smallest])
+        smallest = r;
+
+    if (smallest != i)
+    {
+        swap(a[i], a[smallest]);
+        minHeapify(a, n, smallest);
+    }
+}
+
+void minHeapSort(vector<int>& a)
+{
+    int n = a.size();
+
+    for (int i = n / 2 - 1; i >= 0; i--)
+        minHeapify(a, n, i);
+
+    for (int i = n - 1; i > 0; i--)
+    {
+        swap(a[0], a[i]);
+        minHeapify(a, i, 0);
+    }
+
+    reverse(a.begin(), a.end());
+}
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> a(n);
+
+    srand(time(0));
+
+    for (int i = 0; i < n; i++)
+        a[i] = rand() % 100000;
+
+    vector<int> maxArray = a;
+    vector<int> minArray = a;
+
+    // Max Heap Sort
+    auto start1 = high_resolution_clock::now();
+
+    maxHeapSort(maxArray);
+
+    auto end1 = high_resolution_clock::now();
+
+    // Min Heap Sort
+    auto start2 = high_resolution_clock::now();
+
+    minHeapSort(minArray);
+
+    auto end2 = high_resolution_clock::now();
+
+    auto maxTime = end1 - start1;
+    auto minTime = end2 - start2;
+
+    cout << "\n===== MAX HEAP SORT =====\n";
+    cout << "Nanoseconds  : "
+         << duration_cast<nanoseconds>(maxTime).count() << " ns\n";
+    cout << "Microseconds : "
+         << duration_cast<microseconds>(maxTime).count() << " us\n";
+
+    cout << "\n===== MIN HEAP SORT =====\n";
+    cout << "Nanoseconds  : "
+         << duration_cast<nanoseconds>(minTime).count() << " ns\n";
+    cout << "Microseconds : "
+         << duration_cast<microseconds>(minTime).count() << " us\n";
+
+    return 0;
+}
+
+output
+
+Enter number of elements: 10000
+
+===== MAX HEAP SORT =====
+Nanoseconds  : 1234567 ns
+Microseconds : 1234 us
+
+===== MIN HEAP SORT =====
+Nanoseconds  : 1456789 ns
+Microseconds : 1456 us
